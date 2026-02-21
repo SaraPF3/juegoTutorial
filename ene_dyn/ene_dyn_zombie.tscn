@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://e88ypyy25vpu"]
+
+[ext_resource type="Script" uid="uid://cmflqrymlmgx2" path="res://ene_dyn/ene_dyn_zombie.gd" id="1_i41lq"]
+[ext_resource type="Texture2D" uid="uid://ckj6hbcygss1r" path="res://ene_dyn/img/Walk (1).png" id="2_fxd75"]
+[ext_resource type="Texture2D" uid="uid://bwb0qj6jgiuc0" path="res://ene_dyn/img/Walk (2).png" id="3_63ct3"]
+[ext_resource type="Texture2D" uid="uid://4peyqb71ri2x" path="res://ene_dyn/img/Walk (3).png" id="4_ckt0r"]
+[ext_resource type="Texture2D" uid="uid://dhganqmk14ux6" path="res://ene_dyn/img/Walk (4).png" id="5_uk5jp"]
+[ext_resource type="Texture2D" uid="uid://dk6y5lhvqsxkf" path="res://ene_dyn/img/Walk (5).png" id="6_jgl7y"]
+[ext_resource type="Texture2D" uid="uid://bgojcp1umvxyf" path="res://ene_dyn/img/Walk (6).png" id="7_vas0k"]
+[ext_resource type="Texture2D" uid="uid://l6el3rnl8xp7" path="res://ene_dyn/img/Walk (7).png" id="8_g5evj"]
+[ext_resource type="Texture2D" uid="uid://bmcl2firjbddj" path="res://ene_dyn/img/Walk (8).png" id="9_t4vkq"]
+[ext_resource type="Texture2D" uid="uid://b0rce0lodh422" path="res://ene_dyn/img/Walk (9).png" id="10_ugewe"]
+[ext_resource type="Texture2D" uid="uid://bnjelgp5ftbb2" path="res://ene_dyn/img/Walk (10).png" id="11_1o5ve"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ctqvv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_fxd75")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_63ct3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ckt0r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_uk5jp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_jgl7y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_vas0k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_g5evj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_t4vkq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ugewe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_1o5ve")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_65vyn"]
+size = Vector2(297, 482)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i41lq"]
+size = Vector2(369, 539)
+
+[node name="ene_dyn_zombie" type="CharacterBody2D" unique_id=1097527248]
+position = Vector2(0, -10)
+script = ExtResource("1_i41lq")
+metadata/_edit_group_ = true
+
+[node name="ani_ene_dyn" type="AnimatedSprite2D" parent="." unique_id=473877697]
+sprite_frames = SubResource("SpriteFrames_ctqvv")
+
+[node name="col_ene_dyn" type="CollisionShape2D" parent="." unique_id=347775833]
+position = Vector2(12.5, 22)
+shape = SubResource("RectangleShape2D_65vyn")
+
+[node name="ene_area" type="Area2D" parent="." unique_id=431303094]
+
+[node name="coll_ene_dyn_ataque" type="CollisionShape2D" parent="ene_area" unique_id=1629309891]
+position = Vector2(13.5, 6.5)
+shape = SubResource("RectangleShape2D_i41lq")
+
+[node name="detectorDerecho" type="RayCast2D" parent="." unique_id=877035947]
+position = Vector2(175, 10)
+target_position = Vector2(1, 339)
+
+[node name="detectorIzquierdo" type="RayCast2D" parent="." unique_id=478463205]
+position = Vector2(-155, 10)
+target_position = Vector2(1, 331)
+
+[connection signal="body_entered" from="ene_area" to="." method="_on_ene_area_body_entered"]

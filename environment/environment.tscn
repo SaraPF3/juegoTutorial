@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://drq21uqsjijq7"]
+
+[ext_resource type="PackedScene" uid="uid://cc6hoi1xikade" path="res://environment/floor.tscn" id="1_8a1ph"]
+[ext_resource type="PackedScene" uid="uid://bqrxjg71305g4" path="res://player/player.tscn" id="2_wjl7u"]
+[ext_resource type="PackedScene" uid="uid://d8snka0yuqwc" path="res://fondo/fondo.tscn" id="3_wjl7u"]
+[ext_resource type="PackedScene" uid="uid://dd3ktcjmy0stt" path="res://coleccionable/coleccionable.tscn" id="4_7uceq"]
+[ext_resource type="PackedScene" uid="uid://0xwjgcfvo0l6" path="res://ene_static/cactus.tscn" id="5_x2wa3"]
+[ext_resource type="PackedScene" uid="uid://e88ypyy25vpu" path="res://ene_dyn/ene_dyn_zombie.tscn" id="6_ehb6n"]
+
+[node name="environment" type="Node2D" unique_id=979610746]
+
+[node name="player" parent="." unique_id=869496235 instance=ExtResource("2_wjl7u")]
+position = Vector2(49, 568)
+scale = Vector2(0.25, 0.25)
+
+[node name="fondo" parent="." unique_id=1694642805 instance=ExtResource("3_wjl7u")]
+
+[node name="floor" parent="." unique_id=1546151083 instance=ExtResource("1_8a1ph")]
+position = Vector2(-8, 630)
+scale = Vector2(2, 2)
+
+[node name="monedas" type="Node2D" parent="." unique_id=163829059]
+
+[node name="moneda1" parent="monedas" unique_id=1432853481 instance=ExtResource("4_7uceq")]
+position = Vector2(379, 495)
+
+[node name="moneda2" parent="monedas" unique_id=2105302847 instance=ExtResource("4_7uceq")]
+position = Vector2(784, 442)
+
+[node name="moneda3" parent="monedas" unique_id=325636044 instance=ExtResource("4_7uceq")]
+position = Vector2(2585, 579)
+
+[node name="moneda4" parent="monedas" unique_id=563419842 instance=ExtResource("4_7uceq")]
+position = Vector2(7146, 488)
+
+[node name="ene_static" type="Node2D" parent="." unique_id=1305789280]
+
+[node name="cactus1" parent="ene_static" unique_id=1119791304 instance=ExtResource("5_x2wa3")]
+position = Vector2(996, 582)
+
+[node name="ene_dyn" type="Node2D" parent="." unique_id=1113939978]
+
+[node name="zombie1" parent="ene_dyn" unique_id=1097527248 instance=ExtResource("6_ehb6n")]
+position = Vector2(578, 557)
+scale = Vector2(0.25, 0.25)
+
+[node name="zombie2" parent="ene_dyn" unique_id=1733273513 instance=ExtResource("6_ehb6n")]
+position = Vector2(4261, 559)
+scale = Vector2(0.25, 0.25)

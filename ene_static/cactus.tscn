@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://0xwjgcfvo0l6"]
+
+[ext_resource type="Script" uid="uid://b8l8ajusfwm7j" path="res://ene_static/cactus.gd" id="1_qpoq6"]
+[ext_resource type="Texture2D" uid="uid://c231s1h4dwdfg" path="res://ene_static/img/cactus.png" id="2_qfbg3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1iv34"]
+size = Vector2(34, 48)
+
+[node name="cactus" type="Area2D" unique_id=1119791304]
+script = ExtResource("1_qpoq6")
+metadata/_edit_group_ = true
+
+[node name="spr_cactus" type="Sprite2D" parent="." unique_id=886731435]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_qfbg3")
+
+[node name="col_cactus" type="CollisionShape2D" parent="." unique_id=797495227]
+shape = SubResource("RectangleShape2D_1iv34")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
